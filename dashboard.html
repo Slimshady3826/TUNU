@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TUNU</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <div class="brand-dot">💛</div>
+      TUNU
+    </a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#journal-section"><i class="fas fa-book"></i> My Journal</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="#" id="nav-ai-btn"><i class="fas fa-robot"></i> TUNU AI</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <input type="text" placeholder="Search...">
+        <button aria-label="Search"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-user" id="nav-user-chip">
+        <img id="nav-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=default" alt="User" class="user-avatar">
+        <span class="user-name" id="nav-username">You</span>
+        <button id="logout-btn" class="nav-logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <button id="sidebar-toggle" class="sidebar-toggle" aria-label="Open sidebar"><i class="fas fa-bars"></i></button>
+
+  <nav id="sidebar" class="sidebar" aria-label="Sidebar navigation">
+    <div class="sidebar-header">
+      <h2><i class="fas fa-heart"></i> TUNU</h2>
+      <button id="close-sidebar" class="close-sidebar" aria-label="Close sidebar">&times;</button>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="#journal-section"><i class="fas fa-book-open"></i> My Journal</a></li>
+      <li><a href="#" id="sidebar-ai-btn"><i class="fas fa-robot"></i> TUNU AI</a></li>
+      <li><a href="#" id="sidebar-reviews-btn"><i class="fas fa-star"></i> Reviews</a></li>
+      <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+      <li><a href="privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+      <li><a href="help.html"><i class="fas fa-question-circle"></i> Help &amp; Support</a></li>
+    </ul>
+    <div class="sidebar-footer">TUNU &copy; 2025 &mdash; You matter 💛</div>
+  </nav>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="dashboard-container">
+    <div class="dashboard-content">
+
+      <div class="welcome-section">
+        <h1>Welcome back &mdash; <em>you are not alone</em></h1>
+        <p><i class="fas fa-check-circle"></i> This space is here to support your mental, emotional, and physical wellbeing. You belong here.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="feature-card" id="card-find-support" style="cursor:pointer;">
+          <div class="card-icon" style="background: linear-gradient(135deg,#F59E0B,#F97316);">
+            <i class="fas fa-heart"></i>
+          </div>
+          <div class="card-content">
+            <h3>Find Support</h3>
+            <p>Connect with resources and compassionate people who genuinely understand what you're going through.</p>
+          </div>
+        </div>
+
+        <div class="feature-card feature-card--disabled" title="Coming soon">
+          <div class="card-icon" style="background: linear-gradient(135deg,rgba(251,113,133,0.4),rgba(236,72,153,0.4));">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div class="card-content">
+            <h3>Chat &amp; Connect <span class="coming-soon-badge">Coming Soon</span></h3>
+            <p>Safe spaces to share your feelings — anonymously or with trusted peer mentors who care.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-peer-stories" style="cursor:pointer;">
+          <div class="card-icon" style="background: linear-gradient(135deg,#14919B,#0E7490);">
+            <i class="fas fa-user-friends"></i>
+          </div>
+          <div class="card-content">
+            <h3>Peer Stories</h3>
+            <p>Read real stories from teens who faced challenges and found hope, healing, and strength.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-mood-tracker" style="cursor:pointer;">
+          <div class="card-icon" style="background: linear-gradient(135deg,#A78BFA,#7C3AED);">
+            <i class="fas fa-smile-beam"></i>
+          </div>
+          <div class="card-content">
+            <h3>Mood Tracker</h3>
+            <p>Track your emotions and wellbeing over time to understand your patterns and growth.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-confidential" style="cursor:pointer;">
+          <div class="card-icon" style="background: linear-gradient(135deg,#6EE7B7,#10B981);">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="card-content">
+            <h3>Confidential Help</h3>
+            <p>Your privacy and security are our top priority. Reach out freely, without fear or judgment.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-guided-journal" style="cursor:pointer;">
+          <div class="card-icon" style="background: linear-gradient(135deg,#FCD34D,#F59E0B);">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="card-content">
+            <h3>Guided Journal</h3>
+            <p>Express yourself with daily prompts designed to help you process feelings and reflect.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="journal-section" id="journal-section">
+        <div class="journal-header">
+          <div>
+            <h2>My Journal</h2>
+            <p>Write your thoughts here. Your journal is saved automatically, so you can continue from where you left off anytime.</p>
+          </div>
+          <div class="journal-meta">
+            <span id="journal-status">Loading your journal…</span>
+            <button type="button" id="clear-journal-btn" class="btn-secondary">Clear</button>
+          </div>
+        </div>
+        <textarea id="journal-textarea" placeholder="Start writing here..."></textarea>
+      </section>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       PEER STORIES MODAL
+  ══════════════════════════════════ -->
+  <div id="peer-stories-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-user-friends"></i> Peer Stories</h2>
+        <button class="modal-close" id="close-peer-stories" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Real voices, real journeys — sorted alphabetically. You are not alone. 💛</p>
+      <div class="stories-search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="stories-search" placeholder="Search by name or topic…">
+      </div>
+      <div class="alphabet-nav" id="alphabet-nav"></div>
+      <div id="stories-container" class="stories-container"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       MOOD TRACKER MODAL
+  ══════════════════════════════════ -->
+  <div id="mood-tracker-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-smile-beam"></i> Mood Tracker</h2>
+        <button class="modal-close" id="close-mood-tracker" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Track how you feel each day. Understanding your patterns is the first step to growth.</p>
+
+      <div class="mood-checkin-section">
+        <h3><i class="fas fa-sun"></i> How are you feeling right now?</h3>
+        <div class="mood-emoji-row" id="mood-emoji-row">
+          <button class="mood-emoji-btn" data-mood="5" data-label="Amazing" title="Amazing">😄</button>
+          <button class="mood-emoji-btn" data-mood="4" data-label="Good" title="Good">🙂</button>
+          <button class="mood-emoji-btn" data-mood="3" data-label="Okay" title="Okay">😐</button>
+          <button class="mood-emoji-btn" data-mood="2" data-label="Low" title="Low">😔</button>
+          <button class="mood-emoji-btn" data-mood="1" data-label="Struggling" title="Struggling">😢</button>
+        </div>
+        <div id="mood-label-display" class="mood-label-display"></div>
+
+        <div class="mood-note-section" id="mood-note-section" style="display:none;">
+          <label for="mood-note"><i class="fas fa-pen"></i> Add a note (optional)</label>
+          <textarea id="mood-note" placeholder="What's on your mind today?"></textarea>
+          <div class="mood-tags">
+            <span class="mood-tag-label">I feel this because of:</span>
+            <div id="mood-tags-row">
+              <button class="mood-tag-btn" data-tag="School">📚 School</button>
+              <button class="mood-tag-btn" data-tag="Family">👪 Family</button>
+              <button class="mood-tag-btn" data-tag="Friends">👫 Friends</button>
+              <button class="mood-tag-btn" data-tag="Health">💪 Health</button>
+              <button class="mood-tag-btn" data-tag="Sleep">😴 Sleep</button>
+              <button class="mood-tag-btn" data-tag="Work">💼 Work</button>
+              <button class="mood-tag-btn" data-tag="Loneliness">💭 Loneliness</button>
+              <button class="mood-tag-btn" data-tag="Achievement">🏆 Achievement</button>
+            </div>
+          </div>
+          <button id="save-mood-btn" class="save-btn" style="margin-top:14px;width:100%;"><i class="fas fa-check"></i> Save Today's Mood</button>
+        </div>
+      </div>
+
+      <div id="mood-tip-section" class="mood-tip-section" style="display:none;"></div>
+
+      <div class="mood-history-section">
+        <div class="mood-history-header">
+          <h3><i class="fas fa-chart-line"></i> Your Mood This Week</h3>
+          <button id="clear-mood-history" class="btn-secondary" style="font-size:0.75rem;padding:6px 12px;">Clear History</button>
+        </div>
+        <div class="mood-chart-wrap">
+          <canvas id="mood-chart" height="160"></canvas>
+        </div>
+        <div id="mood-log-list" class="mood-log-list"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       GUIDED JOURNAL MODAL
+  ══════════════════════════════════ -->
+  <div id="guided-journal-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-book-open"></i> Guided Journal</h2>
+        <button class="modal-close" id="close-guided-journal" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Daily prompts to help you express, reflect, and process your feelings.</p>
+
+      <div class="gj-prompt-card" id="gj-prompt-card">
+        <div class="gj-prompt-icon">✨</div>
+        <div class="gj-prompt-category" id="gj-prompt-category">Today's Prompt</div>
+        <div class="gj-prompt-text" id="gj-prompt-text">Loading your prompt…</div>
+        <button id="gj-new-prompt-btn" class="btn-secondary" style="margin-top:14px;"><i class="fas fa-random"></i> New Prompt</button>
+      </div>
+
+      <div class="gj-write-section">
+        <div class="gj-write-header">
+          <label for="gj-textarea"><i class="fas fa-pen-fancy"></i> Your Response</label>
+          <span id="gj-word-count" class="gj-word-count">0 words</span>
+        </div>
+        <textarea id="gj-textarea" placeholder="Take a deep breath and start writing… there's no right or wrong answer here."></textarea>
+        <div class="gj-actions">
+          <button id="gj-save-btn" class="save-btn"><i class="fas fa-save"></i> Save Entry</button>
+          <button id="gj-clear-btn" class="cancel-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <div id="gj-save-status" class="gj-save-status"></div>
+      </div>
+
+      <div class="gj-past-section">
+        <h3><i class="fas fa-history"></i> Past Entries</h3>
+        <div id="gj-entries-list" class="gj-entries-list"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       FIND SUPPORT MODAL
+  ══════════════════════════════════ -->
+  <div id="find-support-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-heart"></i> Find Support</h2>
+        <button class="modal-close" id="close-find-support" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">You don't have to face this alone. Here are resources and communities that can help.</p>
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-icon" style="background:linear-gradient(135deg,#F59E0B,#F97316)"><i class="fas fa-phone"></i></div>
+          <h4>Crisis Helplines</h4>
+          <p>Immediate support, 24/7. Trained counselors ready to listen.</p>
+          <ul class="support-list">
+            <li><i class="fas fa-phone-alt"></i> <strong>Kenya:</strong> 0800 723 253 (Befrienders)</li>
+            <li><i class="fas fa-phone-alt"></i> <strong>US:</strong> 988 Suicide &amp; Crisis Lifeline</li>
+            <li><i class="fas fa-phone-alt"></i> <strong>UK:</strong> 116 123 (Samaritans)</li>
+            <li><i class="fas fa-link"></i> <a href="https://www.befrienders.org" target="_blank">befrienders.org</a> — find local help</li>
+          </ul>
+        </div>
+        <div class="support-card">
+          <div class="support-icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED)"><i class="fas fa-brain"></i></div>
+          <h4>Mental Health Resources</h4>
+          <p>Tools, guides, and communities built for young people.</p>
+          <ul class="support-list">
+            <li><i class="fas fa-link"></i> <a href="https://www.mind.org.uk" target="_blank">Mind.org.uk</a></li>
+            <li><i class="fas fa-link"></i> <a href="https://www.nami.org" target="_blank">NAMI.org</a></li>
+            <li><i class="fas fa-link"></i> <a href="https://www.youngminds.org.uk" target="_blank">YoungMinds.org.uk</a></li>
+            <li><i class="fas fa-link"></i> <a href="https://www.7cups.com" target="_blank">7Cups.com — Free chat</a></li>
+          </ul>
+        </div>
+        <div class="support-card">
+          <div class="support-icon" style="background:linear-gradient(135deg,#6EE7B7,#10B981)"><i class="fas fa-hands-helping"></i></div>
+          <h4>Peer Communities</h4>
+          <p>Connect with people who truly understand what you're going through.</p>
+          <ul class="support-list">
+            <li><i class="fas fa-users"></i> <a href="https://www.talklife.com" target="_blank">TalkLife</a></li>
+            <li><i class="fas fa-users"></i> <a href="https://www.reddit.com/r/MentalHealth" target="_blank">r/MentalHealth</a></li>
+            <li><i class="fas fa-users"></i> <a href="https://www.supportgroups.com" target="_blank">SupportGroups.com</a></li>
+          </ul>
+        </div>
+        <div class="support-card">
+          <div class="support-icon" style="background:linear-gradient(135deg,#FB7185,#EC4899)"><i class="fas fa-child"></i></div>
+          <h4>For Teens</h4>
+          <p>Safe spaces made specifically for young people navigating tough times.</p>
+          <ul class="support-list">
+            <li><i class="fas fa-link"></i> <a href="https://www.mindfulteen.org" target="_blank">MindfulTeen.org</a></li>
+            <li><i class="fas fa-link"></i> <a href="https://www.yourlifecounts.org" target="_blank">YourLifeCounts.org</a></li>
+            <li><i class="fas fa-link"></i> <a href="https://www.reachout.com" target="_blank">ReachOut.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="support-reminder">
+        <i class="fas fa-heart"></i> Asking for help is one of the bravest things you can do. You deserve support. 💛
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       CONFIDENTIAL HELP MODAL
+  ══════════════════════════════════ -->
+  <div id="confidential-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-shield-alt"></i> Confidential Help</h2>
+        <button class="modal-close" id="close-confidential" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Your privacy matters. Here's how we protect you and what to do in a crisis.</p>
+      <div class="confidential-grid">
+        <div class="confidential-item">
+          <div class="conf-icon"><i class="fas fa-lock"></i></div>
+          <h4>Your Data Stays Local</h4>
+          <p>Everything you write — your journal, moods, thoughts — is saved only on your device. Nothing is ever sent to any server.</p>
+        </div>
+        <div class="confidential-item">
+          <div class="conf-icon"><i class="fas fa-user-secret"></i></div>
+          <h4>No Judgement Zone</h4>
+          <p>This is a safe space. Whatever you share here is between you and TUNU. Zero tolerance for shaming or judgment of any kind.</p>
+        </div>
+        <div class="confidential-item">
+          <div class="conf-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <h4>In a Crisis?</h4>
+          <p>If you or someone you know is in immediate danger, please contact emergency services or a crisis line right away.</p>
+          <div class="crisis-box">
+            <p>🇰🇪 Kenya: <strong>0800 723 253</strong></p>
+            <p>🌍 International: <a href="https://www.befrienders.org" target="_blank">befrienders.org</a></p>
+            <p>🇺🇸 US: <strong>988</strong></p>
+            <p>🇬🇧 UK: <strong>116 123</strong></p>
+          </div>
+        </div>
+        <div class="confidential-item">
+          <div class="conf-icon"><i class="fas fa-trash-alt"></i></div>
+          <h4>Delete Anytime</h4>
+          <p>You are always in control. Clear your journal, mood history, or profile data at any time. No questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       TUNU AI ASSISTANT MODAL
+  ══════════════════════════════════ -->
+  <div id="ai-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-robot"></i> TUNU AI Assistant</h2>
+        <button class="modal-close" id="close-ai-modal" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Your private, compassionate AI companion — here to listen, support, and guide you. 💛</p>
+
+      <div class="ai-chat-container" id="ai-chat-container">
+        <div class="ai-message ai-bot">
+          <div class="ai-avatar"><i class="fas fa-heart"></i></div>
+          <div class="ai-bubble">Hello 💛 I'm TUNU AI, your supportive companion. I'm here to listen without judgement. How are you feeling today?</div>
+        </div>
+      </div>
+
+      <div class="ai-input-area">
+        <div class="ai-input-row">
+          <textarea id="ai-input" placeholder="Type your message…" rows="1"></textarea>
+          <button id="ai-send-btn" class="ai-send-btn" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <p class="ai-disclaimer"><i class="fas fa-lock"></i> Your conversation is private and never stored on any server.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════
+       REVIEWS MODAL
+  ══════════════════════════════════ -->
+  <div id="reviews-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content modal-full">
+      <div class="modal-header">
+        <h2><i class="fas fa-star"></i> Community Reviews</h2>
+        <button class="modal-close" id="close-reviews-modal" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-subtitle">Share your experience with TUNU. Your voice helps others find safety and support.</p>
+
+      <!-- Write a review -->
+      <div class="review-write-section" id="review-write-section">
+        <h3><i class="fas fa-pen"></i> <span id="review-form-title">Write a Review</span></h3>
+        <div class="review-stars-select">
+          <span class="stars-label">Your rating:</span>
+          <div id="star-selector" class="star-selector">
+            <i class="fas fa-star" data-star="1"></i>
+            <i class="fas fa-star" data-star="2"></i>
+            <i class="fas fa-star" data-star="3"></i>
+            <i class="fas fa-star" data-star="4"></i>
+            <i class="fas fa-star" data-star="5"></i>
+          </div>
+        </div>
+        <textarea id="review-text" placeholder="Share your experience with TUNU…" rows="4"></textarea>
+        <div class="review-form-actions">
+          <button id="review-submit-btn" class="save-btn"><i class="fas fa-paper-plane"></i> <span id="review-submit-label">Post Review</span></button>
+          <button id="review-cancel-edit-btn" class="cancel-btn" style="display:none;"><i class="fas fa-times"></i> Cancel</button>
+        </div>
+        <input type="hidden" id="review-edit-id" value="">
+      </div>
+
+      <!-- Reviews list -->
+      <div id="reviews-list" class="reviews-list"></div>
+
+      <!-- Comment modal (inline overlay inside modal) -->
+      <div id="comments-panel" class="comments-panel" style="display:none;">
+        <div class="comments-panel-header">
+          <button id="close-comments-panel" class="comments-back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+          <h3 id="comments-panel-title">Comments</h3>
+        </div>
+        <div id="comments-list" class="comments-list"></div>
+        <div class="comment-input-row">
+          <input type="text" id="comment-input" placeholder="Add a comment…">
+          <button id="comment-submit-btn" class="ai-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

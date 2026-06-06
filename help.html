@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Support — TUNU</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <div class="brand-dot">💛</div>
+      TUNU
+    </a>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="help.html" class="active"><i class="fas fa-question-circle"></i> Help</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-user" id="nav-user-chip">
+        <img id="nav-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=default" alt="User" class="user-avatar">
+        <span class="user-name" id="nav-username">You</span>
+        <button id="logout-btn" class="nav-logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="help-container">
+    <div class="help-card">
+
+      <div class="help-header">
+        <h1><i class="fas fa-life-ring" style="color:var(--warm-amber);margin-right:10px;"></i>Help &amp; Support</h1>
+        <p>We're here for you — always. Find answers below, or reach out directly.</p>
+      </div>
+
+      <!-- Quick links -->
+      <div class="help-section">
+        <h3><i class="fas fa-bolt"></i> Quick Links</h3>
+        <div class="help-contact-grid">
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-user-edit"></i></div>
+            <h4>Update Profile</h4>
+            <p>Change your username, email, photo or password.</p>
+            <a href="profile.html"><i class="fas fa-arrow-right"></i> Go to Profile</a>
+          </div>
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-robot"></i></div>
+            <h4>TUNU AI</h4>
+            <p>Talk to your AI companion — always available, never judging.</p>
+            <a href="dashboard.html" id="help-open-ai"><i class="fas fa-arrow-right"></i> Open AI Chat</a>
+          </div>
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Privacy Policy</h4>
+            <p>Learn how TUNU protects your data and privacy.</p>
+            <a href="privacy.html"><i class="fas fa-arrow-right"></i> Read Policy</a>
+          </div>
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-file-contract"></i></div>
+            <h4>Terms &amp; Conditions</h4>
+            <p>Understand the terms of using TUNU safely.</p>
+            <a href="terms.html"><i class="fas fa-arrow-right"></i> Read Terms</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crisis support -->
+      <div class="help-section">
+        <h3><i class="fas fa-heart"></i> Crisis Support</h3>
+        <p>If you or someone you know is in crisis, please reach out to a professional immediately. TUNU is a supportive tool — not a replacement for emergency care.</p>
+        <div class="help-contact-grid" style="margin-top:14px;">
+          <div class="help-contact-card" style="border-color:rgba(248,113,113,0.3);">
+            <div class="help-contact-icon"><i class="fas fa-phone-alt" style="color:var(--rose-soft);"></i></div>
+            <h4>Kenya</h4>
+            <p>Befrienders Kenya</p>
+            <a href="tel:0722178177">0722 178 177</a>
+          </div>
+          <div class="help-contact-card" style="border-color:rgba(248,113,113,0.3);">
+            <div class="help-contact-icon"><i class="fas fa-phone-alt" style="color:var(--rose-soft);"></i></div>
+            <h4>International</h4>
+            <p>Crisis Text Line</p>
+            <a href="https://www.crisistextline.org" target="_blank">Text HOME to 741741</a>
+          </div>
+          <div class="help-contact-card" style="border-color:rgba(248,113,113,0.3);">
+            <div class="help-contact-icon"><i class="fas fa-phone-alt" style="color:var(--rose-soft);"></i></div>
+            <h4>US / Canada</h4>
+            <p>Suicide &amp; Crisis Lifeline</p>
+            <a href="tel:988">Call or Text 988</a>
+          </div>
+          <div class="help-contact-card" style="border-color:rgba(248,113,113,0.3);">
+            <div class="help-contact-icon"><i class="fas fa-phone-alt" style="color:var(--rose-soft);"></i></div>
+            <h4>UK</h4>
+            <p>Samaritans</p>
+            <a href="tel:116123">116 123 (free)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="help-section">
+        <h3><i class="fas fa-comments"></i> Frequently Asked Questions</h3>
+        <div class="help-accordion" id="help-accordion">
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              How do I reset my password?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>Go to your <a href="profile.html" style="color:var(--teal-mid);">Profile page</a>, scroll to the Edit Profile section, and enter a new password in the password field. Click <strong>Save Changes</strong> to confirm. If you've forgotten your login credentials and can't access your account, try clearing your browser data and creating a new account.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              Is my journal data private?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>Yes — completely. Your journal entries are stored only in your browser's local storage on your device. They are never sent to any server. Only someone with physical access to your device and browser can see them. For maximum privacy, use a personal device and consider using your browser's private/incognito mode.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              How do I delete my account or data?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>Since all TUNU data is stored locally on your device, you can remove it by clearing your browser's site data (localStorage). In most browsers: Settings → Privacy & Security → Clear browsing data → Cached data and Local storage. This will permanently delete all your TUNU data including your profile, journal entries, and reviews.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              Can I use TUNU on multiple devices?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>Currently, TUNU stores data locally on each device. This means your journal entries and reviews on one device won't automatically sync to another. Each device maintains its own separate data. We are working on optional cloud sync for a future update.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              Is TUNU AI a real therapist?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>No. TUNU AI is an AI-powered compassionate companion designed to provide emotional support, a listening ear, and general wellbeing guidance. It is <strong>not</strong> a licensed therapist, counsellor, or medical professional. For serious mental health concerns, please consult a qualified professional. TUNU AI can be a helpful supplement but never a replacement for real care.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              How do I write or manage a review?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>Open the Reviews section from the sidebar on your Dashboard. You can write a new review by selecting a star rating and typing your experience. Your own reviews show <strong>Edit</strong> and <strong>Delete</strong> buttons. You can also comment on other users' reviews. All edits and deletions take effect immediately.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              How do I change my profile photo?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>Visit your <a href="profile.html" style="color:var(--teal-mid);">Profile page</a> and look for the Update Profile Photo section. You have four options: upload an image from your device, take a selfie using your camera, choose from a set of pre-made avatars, or reset to the default avatar.</p>
+            </div>
+          </div>
+
+          <div class="help-faq-item">
+            <button class="help-faq-q">
+              Why is my data gone after clearing my browser?
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="help-faq-a">
+              <p>TUNU stores all data in your browser's localStorage. When you clear your browser data, cookies, or site data, this storage is wiped — and your TUNU data goes with it. This is by design for privacy, but it does mean you should avoid clearing site data if you want to keep your journal and profile. We recommend backing up important journal entries by copying them manually.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="help-section">
+        <h3><i class="fas fa-envelope-open-text"></i> Contact Us</h3>
+        <p>Can't find the answer you need? We'd love to hear from you. Reach out and we'll get back to you as soon as possible.</p>
+        <div class="help-contact-grid" style="margin-top:14px;">
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-envelope"></i></div>
+            <h4>Email Support</h4>
+            <p>For general queries &amp; feedback</p>
+            <a href="mailto:support@tunu.app">support@tunu.app</a>
+          </div>
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-bug"></i></div>
+            <h4>Report a Bug</h4>
+            <p>Found something broken?</p>
+            <a href="mailto:bugs@tunu.app">bugs@tunu.app</a>
+          </div>
+          <div class="help-contact-card">
+            <div class="help-contact-icon"><i class="fas fa-lightbulb"></i></div>
+            <h4>Suggest a Feature</h4>
+            <p>Help us make TUNU better</p>
+            <a href="mailto:ideas@tunu.app">ideas@tunu.app</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="signup-link" style="margin-top:30px; padding-top:20px; border-top:1px solid var(--border-subtle);">
+        <p><a href="dashboard.html"><i class="fas fa-home"></i> Back to Dashboard</a></p>
+        <p><a href="privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a>&nbsp;&nbsp;<a href="terms.html"><i class="fas fa-file-contract"></i> Terms &amp; Conditions</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // FAQ accordion — self-contained
+    document.querySelectorAll('.help-faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.help-faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.help-faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
